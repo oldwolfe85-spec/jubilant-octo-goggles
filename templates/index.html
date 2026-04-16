@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيت الوطن VIP Radar | بوابة الطمأنينة للمصريين في الخارج</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="no-scroll">
+
+    <!-- Premium Background Orchestra -->
+    <div class="bg-orchestra">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-2"></div>
+        <div class="sphere sphere-3"></div>
+    </div>
+
+    <!-- Intro Reveal Animation -->
+    <div class="intro-overlay" id="intro" style="position: fixed; inset: 0; background: #020408; z-index: 9999; display: flex; align-items: center; justify-content: center;">
+        <div id="intro-content" style="text-align: center; opacity: 0;">
+            <div class="brand-icon" style="width: 100px; height: 100px; font-size: 3rem; margin: 0 auto 2rem;">🏠</div>
+            <h1 style="font-size: 2.5rem; letter-spacing: 2px;">BEIT WATAN <span style="color:var(--accent)">VIP</span></h1>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-wrapper" id="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand">
+                <div class="brand-icon">🏠</div>
+                <span>بيت الوطن VIP</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features" class="nav-item">المميزات</a>
+                <a href="#pricing" class="nav-item">الباقات</a>
+                <a href="/validate" class="btn-vip">فحص MT103</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Hero Section -->
+    <main>
+        <section class="hero-scene">
+            <div class="container hero-content">
+                <div class="badge-vip" id="hero-badge">Ultra-Secure Financial Monitoring</div>
+                <h1 class="hero-title" id="hero-title">
+                    تأكد من <span>سلامة تحويلك</span><br>لبيت الوطن لحظياً
+                </h1>
+                <p class="hero-subtitle" id="hero-text">
+                    حوّل مبالغك الكبيرة براحة بال كاملة. نحن نفحص كل تفصيلة في الـ MT103 ونراقب حالتك لحظياً حتى يتم "التسميع" والقبول النهائي.
+                </p>
+                <div class="btn-group" id="hero-btns">
+                    <a href="/validate" class="btn-primary">🔍 ابدأ الفحص الآن</a>
+                    <a href="/radar" class="btn-secondary">📡 تفعيل رادار VIP</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section (Social Proof) -->
+        <section class="section" style="padding-top: 0;">
+            <div class="container">
+                <div class="feature-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="glass-panel stat-card">
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">دقة الفحص الاستباقي</div>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <div class="stat-value">10m</div>
+                        <div class="stat-label">معدل تحديث الرادار</div>
+                    </div>
+                    <div class="glass-panel stat-card">
+                        <div class="stat-value">VIP</div>
+                        <div class="stat-label">خصوصية مالية مطلقة</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">لماذا نحن؟</span>
+                    <h2 class="section-title">تقنيات عالمية لحماية استثماراتك</h2>
+                </div>
+                <div class="feature-grid">
+                    <div class="glass-panel feature-card">
+                        <div class="icon-box">🛡️</div>
+                        <h3>أمان متطور</h3>
+                        <p>نستخدم تقنيات التشفير العسكري لحماية بياناتك البنكية. يتم حذف المستندات فور معالجتها.</p>
+                    </div>
+                    <div class="glass-panel feature-card">
+                        <div class="icon-box">⚡</div>
+                        <h3>محرك OCR ذكي</h3>
+                        <p>قراءة دقيقة للتحويلات البنكية مهما كانت جودة الصورة، مع استخراج فوري للأخطاء.</p>
+                    </div>
+                    <div class="glass-panel feature-card">
+                        <div class="icon-box">📲</div>
+                        <h3>تنبيهات مشفرة</h3>
+                        <p>لا داعي لدخول الموقع يدوياً. رادارنا يرسل لك إشعاراً على واتساب فور تغير حالتك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Preview (The Radar Feel) -->
+        <section class="section" style="background: rgba(212, 175, 55, 0.02);">
+            <div class="container">
+                <div class="glass-panel" style="padding: 4rem; overflow: hidden; display: flex; gap: 4rem; align-items: center;">
+                    <div style="flex: 1;">
+                        <span class="section-label">التجربة المتميزة</span>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">كيف يعمل الرادار في صمت؟</h2>
+                        <ul style="list-style: none; color: var(--text-secondary);">
+                            <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                                <span style="color:var(--accent)">✔</span> تقوم بإدخال كود الحجز مرة واحدة فقط.
+                            </li>
+                            <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                                <span style="color:var(--accent)">✔</span> يقوم معالجنا بمتابعة الموقع الرسمي كل 10 دقائق.
+                            </li>
+                            <li style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                                <span style="color:var(--accent)">✔</span> فور "التسميع" (Accepted)، تصلك رسالة واتساب برابط القبول.
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="flex: 1; display: grid; place-items: center;">
+                        <div style="position: relative; width: 300px; height: 300px; border: 2px solid var(--border-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; animation: pulse-radar 4s infinite;">
+                            <div style="width: 10px; height: 10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 30px var(--accent);"></div>
+                            <div style="position: absolute; width: 150px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); left: 50%; transform-origin: left center; animation: radar-spin 3s linear infinite;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-main">
+        <div class="container footer-grid">
+            <div>
+                <a href="/" class="brand" style="margin-bottom: 2rem;">
+                    <div class="brand-icon">🏠</div>
+                    <span>بيت الوطن VIP</span>
+                </a>
+                <p style="color:var(--text-secondary); max-width: 400px;">بوابة الطمأنينة للمصريين في الخارج. متخصصون في تأمين وتسهيل كل خطوة من خطوات استثمارك في الوطن.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">روابط غارقة</h4>
+                <ul style="list-style: none; line-height: 2.5; color: var(--text-muted);">
+                    <li><a href="/validate">فحص MT103</a></li>
+                    <li><a href="/radar">رادار التسميع</a></li>
+                    <li><a href="/admin">لوحة الإدارة</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">تواصل معنا</h4>
+                <p style="color:var(--text-muted);">Support: vip@skyunit.cloud</p>
+                <p style="color:var(--text-muted); margin-top: 1rem;">WhatsApp: +20 10 1234 5678</p>
+            </div>
+        </div>
+        <div class="container center" style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border-glass);">
+            <p style="color:var(--text-faint); font-size: 0.85rem;">© 2026 جميع الحقوق محفوظة لبيت الوطن VIP Radar. طُوّر بتقنيات AI متقدمة.</p>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes radar-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-radar {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 40px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tl = gsap.timeline();
+            
+            // Initial Reveal
+            tl.to("#intro-content", { opacity: 1, duration: 1 })
+              .to("#intro", { yPercent: -100, duration: 1.2, ease: "expo.inOut", delay: 1 })
+              .set("body", { className: "-=no-scroll" });
+
+            // Hero Elements
+            tl.from("#hero-badge", { opacity: 0, scale: 0.8, y: 20, duration: 0.8, ease: "back.out(1.7)" }, "-=0.2")
+              .from("#hero-title span", { opacity: 0, scale: 0.9, stagger: 0.1, duration: 1, ease: "power4.out" }, "-=0.5")
+              .from("#hero-title", { opacity: 0, y: 30, duration: 1 }, "-=1")
+              .from("#hero-text", { opacity: 0, y: 20, duration: 1 }, "-=0.8")
+              .from("#hero-btns", { opacity: 0, y: 20, duration: 1 }, "-=0.8")
+              .from("#navbar", { y: -100, opacity: 0, duration: 1, ease: "power3.out" }, "-=1.2");
+
+            // Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    document.getElementById('navbar').classList.add('scrolled');
+                } else {
+                    document.getElementById('navbar').classList.remove('scrolled');
+                }
+            });
+
+            // Scroll Reveal
+            gsap.utils.toArray(".glass-panel").forEach(panel => {
+                gsap.from(panel, {
+                    scrollTrigger: {
+                        trigger: panel,
+                        start: "top 90%",
+                        toggleActions: "play none none none"
+                    },
+                    opacity: 0,
+                    y: 60,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>

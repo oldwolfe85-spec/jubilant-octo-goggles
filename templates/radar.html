@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفعيل رادار التسميع | بيت الوطن VIP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+
+    <div class="bg-orchestra">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-wrapper scrolled">
+        <div class="container nav-container">
+            <a href="/" class="brand">
+                <div class="brand-icon">🏠</div>
+                <span>بيت الوطن VIP</span>
+            </a>
+            <div class="nav-links">
+                <a href="/validate" class="nav-item">فحص MT103</a>
+                <a href="/radar" class="btn-vip">رادار التسميع</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="flex: 1; padding: 160px 0 100px;">
+        
+        {% if not success %}
+        <div class="section-header" id="page-head">
+            <span class="section-label">VIP CONCIERGE SERVICE</span>
+            <h1 class="section-title">📡 تفعيل <span>الرادار</span> اللحظي</h1>
+            <p class="hero-subtitle">سنقوم بمراقبة الموقع الرسمي بدلاً منك على مدار الساعة. ستحصل على تنبيه بمجرد "تسميع" تحويلك وتغير الحالة.</p>
+        </div>
+
+        <div class="glass-panel" style="max-width: 900px; margin: 0 auto; padding: 4rem;" id="form-container">
+            <form method="post" class="premium-form">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="input-block">
+                        <label class="label-text">كود الحجز <span style="color:var(--accent)">*</span></label>
+                        <input type="text" name="booking_code" class="fancy-input" placeholder="381XXXXXX" dir="ltr" required value="{{ form.booking_code if form else '' }}">
+                    </div>
+                    <div class="input-block">
+                        <label class="label-text">الرقم القومي <span style="color:var(--accent)">*</span></label>
+                        <input type="text" name="national_id" class="fancy-input" placeholder="14 رقم" dir="ltr" required value="{{ form.national_id if form else '' }}">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div class="input-block">
+                        <label class="label-text">الاسم الكامل <span style="color:var(--accent)">*</span></label>
+                        <input type="text" name="name" class="fancy-input" placeholder="كما يظهر في البطاقة" required value="{{ form.name if form else '' }}">
+                    </div>
+                    <div class="input-block">
+                        <label class="label-text">رقم الواتساب <span style="color:var(--accent)">*</span></label>
+                        <input type="tel" name="phone" class="fancy-input" placeholder="+201XXXXXXXXX" dir="ltr" required value="{{ form.phone if form else '' }}">
+                    </div>
+                </div>
+
+                <div class="input-block">
+                    <label class="label-text">البريد الإلكتروني (اختياري)</label>
+                    <input type="email" name="email" class="fancy-input" placeholder="لإرسال تقرير القبول النهائي" dir="ltr" value="{{ form.email if form else '' }}">
+                </div>
+
+                <div style="background: rgba(var(--accent-h), var(--accent-s), var(--accent-l), 0.05); padding: 1.5rem; border-radius: 12px; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 3rem; border: 1px solid var(--border-accent); border-right: 4px solid var(--accent);">
+                    🛡️ <strong>التزام الخصوصية:</strong> نحن نستخدم نظام تشفير عسكري لحماية بياناتك الشخصية. سيتم إيقاف الرادار تلقائياً وحذف السجل المباشر بمجرد إرسال إشعار القبول لك.
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">
+                    تفعيل الرادار اللحظي الآن 🚀
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="glass-panel center" style="max-width: 700px; margin: 0 auto; padding: 6rem 3rem;">
+            <div class="icon-box" style="width: 120px; height: 120px; font-size: 4rem; margin-bottom: 3rem;">📡</div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">تم تفعيل الرادار بنجاح!</h2>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;">
+                عزيزي {{ name }}، الرادار يراقب الآن كود الحجز <strong style="color:var(--accent)">{{ booking_code }}</strong> كل 10 دقائق.
+            </p>
+            <div style="background: rgba(39,174,96,0.1); color: var(--success); padding: 1.5rem; border-radius: 12px; margin-bottom: 3rem; font-weight: 800; border: 1px solid rgba(39,174,96,0.2);">
+                ستصلك رسالة تأكيد على واتساب خلال دقائق لتفعيل قناة التنبيهات 📲
+            </div>
+            <a href="/" class="btn-secondary">العودة للرئيسية</a>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="glass-panel" style="border-right: 5px solid var(--error); margin-top: 3rem; padding: 1.5rem 2rem; max-width: 900px; margin-inline: auto;">
+            <p style="color: var(--error); font-weight: 700;">❌ {{ error }}</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer class="container center" style="padding: 4rem 0; color: var(--text-faint);">
+        <p>© 2026 بيت الوطن VIP Radar - Premium Concierge</p>
+    </footer>
+
+    <script>
+        gsap.from("#page-head", { opacity: 0, y: 30, duration: 1, ease: "power3.out" });
+        gsap.from("#form-container", { opacity: 0, y: 50, duration: 1.2, delay: 0.2, ease: "power4.out" });
+    </script>
+</body>
+</html>

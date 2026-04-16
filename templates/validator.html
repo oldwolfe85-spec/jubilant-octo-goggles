@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدقق MT103 الاستباقي | بيت الوطن VIP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+
+    <div class="bg-orchestra">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-wrapper scrolled">
+        <div class="container nav-container">
+            <a href="/" class="brand">
+                <div class="brand-icon">🏠</div>
+                <span>بيت الوطن VIP</span>
+            </a>
+            <div class="nav-links">
+                <a href="/validate" class="btn-vip">فحص MT103</a>
+                <a href="/radar" class="nav-item">رادار التسميع</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="flex: 1; padding: 160px 0 100px;">
+        
+        <div class="section-header" id="page-head">
+            <span class="section-label">أداة التدقيق الذكية</span>
+            <h1 class="section-title">مدقق الـ <span>MT103</span> الاستباقي</h1>
+            <p class="hero-subtitle">ارفع مسودة التحويل الآن للكشف عن الأخطاء الشائعة التي تسبب الرفض وتأخر التسميع.</p>
+        </div>
+
+        <div class="glass-panel" style="max-width: 800px; margin: 0 auto; padding: 3rem;" id="main-panel">
+            {% if not result %}
+            <form method="post" enctype="multipart/form-data" id="validator-form" class="premium-form">
+                
+                <div id="drop-zone" style="background: rgba(255,255,255,0.02); height: 260px; border: 2px dashed var(--border-accent); border-radius: var(--radius-lg); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; position:relative; overflow:hidden; transition: 0.3s; margin-bottom: 2.5rem;">
+                    <div id="upload-icon" style="font-size: 4rem; margin-bottom: 1rem; transition: 0.3s;">📤</div>
+                    <div id="file-name" style="font-size: 1.2rem; font-weight: 700;">اسحب ملف التحويل أو انقر هنا</div>
+                    <div style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">يدعم الصور (JPEG, PNG) وملفات PDF حتى 10 ميجا</div>
+                    <input type="file" name="file" id="file-input" style="opacity: 0; position: absolute; inset: 0; cursor: pointer;" required>
+                </div>
+
+                <div class="input-block">
+                    <label class="label-text">ما هو كود الحجز الخاص بك؟ (اختياري)</label>
+                    <input type="text" name="booking_code" class="fancy-input" placeholder="أدخل الكود لمطابقته مع البيانات المستخرجة" dir="ltr" value="{{ booking_code or '' }}">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;" id="submit-btn">
+                    <span id="btn-text">بدء التحليل الفوري للمستند 🚀</span>
+                </button>
+            </form>
+            {% endif %}
+
+            {% if result %}
+            <div class="result-display fade-in">
+                <div class="center" style="margin-bottom: 4rem;">
+                    <div class="icon-box" style="width: 100px; height: 100px; font-size: 3rem; margin: 0 auto 2rem; background: {{ 'rgba(39,174,96,0.1)' if result.status == 'PASS' else ('rgba(243,156,18,0.1)' if result.status == 'WARN' else 'rgba(231,76,60,0.1)') }}; border-color: {{ 'var(--success)' if result.status == 'PASS' else ('var(--warning)' if result.status == 'WARN' else 'var(--error)') }}; color: {{ 'var(--success)' if result.status == 'PASS' else ('var(--warning)' if result.status == 'WARN' else 'var(--error)') }};">
+                        {{ "✅" if result.status == "PASS" else ("⚠️" if result.status == "WARN" else "❌") }}
+                    </div>
+                    <h2 style="font-size: 2rem;">{{ result.message_ar }}</h2>
+                </div>
+
+                {% if result.errors %}
+                <div style="margin-top: 3rem;">
+                    <h4 style="color: var(--error); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🚫</span> أخطاء يجب تصحيحها ({{ result.errors|length }}):
+                    </h4>
+                    <div style="display: grid; gap: 1rem;">
+                        {% for err in result.errors %}
+                        <div style="padding: 1.5rem; background: rgba(231,76,60,0.05); border-radius: 12px; border-right: 4px solid var(--error); display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <strong style="color: var(--error); display: block; margin-bottom: 0.25rem; font-size: 0.8rem; text-transform: uppercase;">{{ err.field }}</strong>
+                                <span style="font-weight: 600;">{{ err.message }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if result.warnings %}
+                <div style="margin-top: 3rem;">
+                    <h4 style="color: var(--warning); margin-bottom: 1.5rem;">⚠️ تنبيهات للمراجعة:</h4>
+                    <div style="display: grid; gap: 1rem;">
+                        {% for warn in result.warnings %}
+                        <div style="padding: 1.2rem; background: rgba(243,156,18,0.05); border-radius: 12px; border-right: 4px solid var(--warning);">
+                            <strong style="color: var(--warning); display: block; margin-bottom: 0.2rem; font-size: 0.8rem;">تحذير</strong>
+                            <span>{{ warn.message }}</span>
+                            {% if warn.detected %}<br><small style="color:var(--text-muted);">القيمة المكتشفة: {{ warn.detected }}</small>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="btn-group" style="margin-top: 4rem;">
+                    <a href="/validate" class="btn-secondary">🔄 فحص مستند آخر</a>
+                    <a href="/radar" class="btn-primary">📡 تأمين المتابعة بالرادار</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="container center" style="padding: 4rem 0; color: var(--text-faint);">
+        <p>© 2026 بيت الوطن VIP Radar - Premium Intelligent Audit</p>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const fileName = document.getElementById('file-name');
+        const dropZone = document.getElementById('drop-zone');
+        const uploadIcon = document.getElementById('upload-icon');
+
+        if(fileInput) {
+            fileInput.addEventListener('change', (e) => {
+                if(e.target.files.length > 0) {
+                    fileName.innerText = "✓ " + e.target.files[0].name;
+                    fileName.style.color = "var(--accent)";
+                    dropZone.style.borderColor = "var(--accent)";
+                    uploadIcon.innerText = "📄";
+                }
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropZone.style.background = "rgba(255,255,255,0.05)";
+                    dropZone.style.borderColor = "var(--accent)";
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropZone.style.background = "rgba(255,255,255,0.02)";
+                    if(!fileInput.files.length) dropZone.style.borderColor = "var(--border-accent)";
+                });
+            });
+        }
+
+        const form = document.getElementById('validator-form');
+        if(form) {
+            form.addEventListener('submit', () => {
+                document.getElementById('btn-text').innerText = "جاري تحليل المستند باستخدام AI... ⏳";
+                document.getElementById('submit-btn').style.opacity = "0.7";
+                document.getElementById('submit-btn').style.pointerEvents = "none";
+            });
+        }
+
+        gsap.from("#page-head", { opacity: 0, scale: 0.9, duration: 1, ease: "power3.out" });
+        gsap.from("#main-panel", { opacity: 0, y: 50, duration: 1.2, delay: 0.2, ease: "power4.out" });
+    </script>
+</body>
+</html>

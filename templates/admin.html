@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | بيت الوطن VIP Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body style="background: var(--bg-deep);">
+
+    <div class="bg-orchestra">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-2" style="opacity: 0.1;"></div>
+    </div>
+
+    <nav class="nav-wrapper scrolled">
+        <div class="container nav-container">
+            <div class="brand">
+                <div class="brand-icon">🛠️</div>
+                <span>ADMIN PANEL</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-item">العودة للموقع</a>
+                <div style="background: var(--error); padding: 0.3rem 1rem; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 800;">MASTER ACCESS</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 140px 0;">
+        
+        <div class="section-header" style="text-align: right; margin-bottom: 3rem;">
+            <span class="section-label">SYSTEM PERFORMANCE</span>
+            <div style="display: flex; justify-content: space-between; align-items: end;">
+                <h1 class="section-title">📊 نظرة عامة على <span>الرادار</span></h1>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <span style="font-size: 0.9rem; color: var(--text-muted);">حالة السيرفر:</span>
+                    <span style="padding: 0.3rem 1rem; background: rgba(39,174,96,0.1); color: var(--success); border-radius: 99px; font-weight: 800; font-size: 0.8rem;">
+                        ● {{ "ACTIVE" if sched_running else "IDLE" }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 4rem;">
+            <div class="glass-panel stat-card" style="border-right: 4px solid var(--accent);">
+                <div class="stat-value">{{ total_radars }}</div>
+                <div class="stat-label">المشتركين الكلي</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-right: 4px solid var(--success);">
+                <div class="stat-value">{{ active_radars }}</div>
+                <div class="stat-label">رادارات نشطة</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-right: 4px solid var(--info);">
+                <div class="stat-value">{{ total_validations }}</div>
+                <div class="stat-label">إجمالي الفحوصات</div>
+            </div>
+            <div class="glass-panel stat-card" style="border-right: 4px solid var(--warning);">
+                <div class="stat-value">{{ total_notifs }}</div>
+                <div class="stat-label">تنبيهات مرسلة</div>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="padding: 3rem; margin-bottom: 4rem;">
+            <h3 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+                <span style="color:var(--accent)">📡</span> آخر المشتركين في الرادار
+            </h3>
+            <div class="data-table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>كود الحجز</th>
+                            <th>رقم الهاتف</th>
+                            <th>الحالة</th>
+                            <th>آخر فحص</th>
+                            <th>الإجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in recent_subs %}
+                        <tr style="opacity: {{ '1' if s.is_active else '0.4' }}">
+                            <td style="font-weight: 700;">{{ s.name }}</td>
+                            <td><code dir="ltr" style="background: rgba(255,255,255,0.05); padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--accent);">{{ s.booking_code }}</code></td>
+                            <td dir="ltr" style="font-size: 0.9rem; color: var(--text-secondary);">{{ s.phone }}</td>
+                            <td>
+                                <span style="padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 800; background: {{ 'rgba(39,174,96,0.1)' if s.last_status == 'ACCEPTED' else ('rgba(231,76,60,0.1)' if s.last_status == 'REJECTED' else 'rgba(255,255,255,0.05)') }}; color: {{ 'var(--success)' if s.last_status == 'ACCEPTED' else ('var(--error)' if s.last_status == 'REJECTED' else 'var(--text-soft)') }};">
+                                    {{ s.last_status or 'WAITING' }}
+                                </span>
+                            </td>
+                            <td dir="ltr" style="font-size: 0.8rem; color: var(--text-muted);">
+                                {{ s.last_check.strftime('%Y-%m-%d %H:%M') if s.last_check else 'لم يتم الفحص بعد' }}
+                            </td>
+                            <td>
+                                {% if s.is_active %}
+                                <form action="/admin/deactivate/{{ s.id }}" method="post" style="display:inline;">
+                                    <button type="submit" style="background: rgba(231,76,60,0.1); color: var(--error); border: 1px solid rgba(231,76,60,0.2); padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 700;">إيقاف</button>
+                                </form>
+                                {% else %}
+                                <span style="color: var(--text-faint); font-weight: 700;">MOCKED</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+            <div class="glass-panel" style="padding: 2.5rem;">
+                <h4 style="margin-bottom: 1.5rem;">🔍 آخر 10 فحوصات تدقيق</h4>
+                <div style="display: grid; gap: 1rem;">
+                    {% for v in recent_validations %}
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 0.7rem; color: var(--text-faint); display: block;">{{ v.created_at.strftime('%H:%M:%S') }}</span>
+                            <span style="font-weight: 600;">{{ v.booking_code or 'Anonymous' }}</span>
+                        </div>
+                        <span style="font-size: 0.8rem; font-weight: 800; color: {{ 'var(--success)' if v.status == 'PASS' else ('var(--warning)' if v.status == 'WARN' else 'var(--error)') }};">
+                            {{ v.status }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="glass-panel" style="padding: 2.5rem;">
+                <h4 style="margin-bottom: 1.5rem;">🚨 سجل التنبيهات Notif Log</h4>
+                <div style="display: grid; gap: 0.75rem;">
+                    {% for log in recent_logs %}
+                    <div style="padding: 0.8rem; background: rgba(255,255,255,0.02); border-radius: 8px; font-size: 0.85rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                            <span style="color: var(--accent); font-weight: 700;">{{ log.channel }}</span>
+                            <span style="color: {{ 'var(--success)' if log.success else 'var(--error)' }}; font-size: 0.7rem;">{{ "SENT" if log.success else "FAILED" }}</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ log.message }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="container center" style="padding: 4rem 0; color: var(--text-faint);">
+        <p>© 2026 بيت الوطن VIP Admin System</p>
+    </footer>
+
+</body>
+</html>
